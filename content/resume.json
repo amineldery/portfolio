@@ -69,6 +69,12 @@
       "issuer": "Amazon Web Services",
       "date": "July 2026",
       "link": "https://www.credly.com/badges/07a8640a-e2e1-4b1f-a868-b0fb078a99cd/linked_in_profile"
+    },
+    {
+      "name": "Reliability Status (Security Screening)",
+      "issuer": "Government of Canada",
+      "date": "November 2026",
+      "icon": "shield"
     }
   ],
   "experience": [

@@ -4,7 +4,7 @@ import { ui } from "../lib/ui-icons";
 interface Props {
   experience: { role: string; company: string; location: string; date: string; bullets: string[] }[];
   education: { degree: string; school: string; location: string; date: string; details: string[] }[];
-  certifications?: { name: string; issuer: string; date: string; link?: string }[];
+  certifications?: { name: string; issuer: string; date: string; link?: string; icon?: string }[];
 }
 
 const { experience, education, certifications = [] } = Astro.props;
@@ -68,7 +68,11 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).s
       return (
         <Tag class="reveal glow-border group rounded-xl border border-border bg-surface/70 p-6 block" style="--delay:100ms" {...(c.link ? { href: c.link, target: "_blank", rel: "noopener noreferrer" } : {})}>
           <div class="flex items-start gap-4">
-            <span class="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-border bg-bg p-2"><img src="/icons/aws.svg" alt="" class="w-full h-full object-contain" /></span>
+            {c.icon ? (
+              <span class="grid place-items-center w-11 h-11 shrink-0 rounded-lg bg-[var(--accent-soft)] text-accent"><span class="w-5 h-5" set:html={ui[c.icon as keyof typeof ui]} /></span>
+            ) : (
+              <span class="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-border bg-bg p-2"><img src="/icons/aws.svg" alt="" class="w-full h-full object-contain" /></span>
+            )}
             <div class="flex-1">
               <p class="font-mono text-xs text-neutral-500">{c.date}</p>
               <h4 class="mt-1 font-semibold text-white group-hover:text-accent transition-colors">{c.name}</h4>
