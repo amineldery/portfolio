@@ -10,6 +10,7 @@ interface Project {
   category: string;
   link?: string;
   status?: string;
+  images?: { src: string; alt: string }[];
 }
 
 interface Props {
@@ -55,6 +56,14 @@ projects.forEach((p) => (counts[p.category] = (counts[p.category] ?? 0) + 1));
 
           <h3 class="mt-4 text-xl font-semibold text-white group-hover:text-accent transition-colors">{project.name}</h3>
           <p class="text-xs font-mono text-neutral-500 mt-1">{project.org}</p>
+
+          {project.images && (
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              {project.images.map((img) => (
+                <img src={img.src} alt={img.alt} loading="lazy" class="w-full aspect-square object-cover rounded-lg border border-border" />
+              ))}
+            </div>
+          )}
 
           <ul class="mt-4 space-y-2 text-sm text-neutral-300">
             {project.bullets.map((b) => (
