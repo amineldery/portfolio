@@ -116,6 +116,7 @@
         "State Machines"
       ],
       "org": "Carleton University · SYSC 4805 (Team of 4)",
+      "link": "https://github.com/amineldery/Team-Cerulean",
       "bullets": [
         "Designed and built an autonomous robot that clears simulated snow from a taped indoor arena using a boustrophedon sweep, avoiding static and moving obstacles under a 25 cm/s speed cap and 5-minute run limit.",
         "Owned the mechanical and boundary subsystem: a custom 220 mm plow, line-follower tape detection, and a push-out routine that clears snow past the boundary.",
